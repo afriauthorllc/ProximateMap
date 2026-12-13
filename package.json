@@ -1,0 +1,7 @@
+{
+  "name": "proximatemap",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "@netlify/database": "^2.0.4"
+  }
+}

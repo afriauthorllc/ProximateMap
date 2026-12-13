@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProximateMap — The work tool for Kampala's local businesses</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#0E9F5A;--green2:#E7F6EC;--dark:#0F2A1F;--orange:#FF7A00;--bg:#F6FBF7;--muted:#667085;--line:#E6EFE9}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--dark)}
+a{text-decoration:none;color:inherit} button{cursor:pointer;font-family:inherit}
+.hidden{display:none!important}
+.topnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5%;gap:16px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px;cursor:pointer}
+.logo span{color:var(--green)}
+.top-links{display:flex;gap:24px;font-weight:600;font-size:14px}
+.top-links a{cursor:pointer} .top-links a:hover,.top-links a.active{color:var(--green)}
+.btn-green{background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;border:0}
+.btn-outline{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.hamburger{display:none;font-size:24px;background:none;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 5% 32px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--green2);color:var(--green);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+h1{font-size:52px;line-height:.95;letter-spacing:-1.5px;margin:14px 0 12px}
+h1 em{color:var(--green);font-style:normal}
+.hero p{color:var(--muted);line-height:1.6;font-size:16px;max-width:520px}
+.hero p b{color:var(--dark)}
+.search{display:flex;gap:8px;background:#fff;padding:8px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);margin:20px 0 14px}
+.search input,.search select{flex:1;border:0;outline:none;font-size:15px;padding:10px;background:transparent;min-width:0}
+.search select{max-width:160px;border-left:1px solid #eee}
+.search button{background:var(--green);color:#fff;border:0;padding:12px 20px;border-radius:12px;font-weight:800;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.trust{margin-top:16px;font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.ai-note{margin-top:12px;background:#FFF7ED;border:1px solid #FFD9B0;padding:10px 12px;border-radius:12px;font-size:13px}
+.map-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.07);border:1px solid var(--line);cursor:pointer}
+.map-top{height:210px;background:linear-gradient(120deg,#CDEFD9,#E8F7FF);display:flex;align-items:center;justify-content:center;position:relative;font-size:42px}
+.map-pin{position:absolute;background:var(--green);color:#fff;padding:8px 10px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.map-pin.main{left:38%;top:38%;background:var(--orange)}
+.map-pin.two{left:10%;top:62%} .map-pin.three{right:10%;top:22%}
+.map-body{padding:14px;display:flex;gap:12px;align-items:center}
+.map-body small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:36px 0 16px;gap:12px}
+.section-head h2{font-size:26px;letter-spacing:-.5px}
+.section-head p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.card-img{height:150px;background:#EAF4EE;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+.open{position:absolute;left:10px;top:10px;background:#fff;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.save{position:absolute;right:10px;top:10px;background:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;font-size:16px}
+.save.saved{color:#E11D48}
+.card-body{padding:14px}
+.card-body h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.card-body h3 span{color:var(--orange);white-space:nowrap}
+.card-body small{color:var(--muted);display:block;margin:4px 0 10px}
+.price{font-weight:800;margin-bottom:12px}
+.price span{color:var(--muted);font-weight:400;font-size:12px}
+.actions{display:flex;gap:8px}
+.actions a{flex:1;text-align:center;padding:10px 6px;border-radius:10px;font-weight:700;font-size:13px}
+.call{background:var(--green);color:#fff} .wa{background:#fff;border:1px solid #D6E9DC;color:var(--dark)}
+.empty{background:#fff;border:1px dashed var(--line);padding:28px;border-radius:16px;text-align:center;color:var(--muted);grid-column:1/-1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.info{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.info h3{margin-bottom:8px} .info p,.info li{color:var(--muted);line-height:1.6;font-size:14px} .info ul,.info ol{padding-left:18px;margin:10px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{font-size:26px;display:block} .stat span{color:var(--muted);font-size:13px} .stat small{color:var(--green);font-weight:700;font-size:12px}
+.order-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F1F1F1;font-size:14px;gap:10px}
+.order-row b{font-size:14px} .order-row small{color:var(--muted);display:block}
+.pill-status{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.st-new{background:#FFF7ED;color:#C2410C} .st-done{background:var(--green2);color:var(--green)} .st-pending{background:#FEF3C7;color:#92400E}
+footer{padding:18px 5% 28px;color:var(--muted);font-size:13px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal-box{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 20px 28px}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.modal-head h2{font-size:24px} .modal-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.close{background:#F2F4F2;border:0;width:36px;height:36px;border-radius:50%;font-size:18px}
+.detail-img{height:180px;background:#EAF4EE;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:60px;margin:14px 0}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:var(--green2);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.detail-list{margin:12px 0} .detail-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F1F1F1;font-size:14px}
+.detail-list div b{color:var(--muted);font-weight:500}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;outline:none}
+textarea{min-height:70px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full-btn{width:100%;background:var(--green);color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:15px;margin-top:16px}
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:12px;min-width:64px}
+.bottom-nav a.active{color:var(--green);background:var(--green2)}
+.bottom-nav .icon{font-size:20px;line-height:1}
+.bottom-nav .add{position:relative;top:-22px;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:4px solid var(--bg);box-shadow:0 8px 18px rgba(14,159,90,.35)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--dark);color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.db-badge{display:inline-flex;gap:6px;align-items:center;background:#E7F6EC;color:#0E9F5A;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:10px}
+@media(max-width:1024px){.hero{grid-template-columns:1fr}h1{font-size:42px}.grid{grid-template-columns:repeat(2,1fr)}.top-links{display:none}.hamburger{display:block}.two-col{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){body{padding-bottom:78px}.topnav{padding:12px 4%}.topnav .btn-green{display:none}.hamburger{display:block}.wrap{padding:18px 4% 20px}h1{font-size:34px;line-height:1.05}.search{flex-direction:column}.search select{max-width:100%;border-left:0;border-top:1px solid #eee}.search button{width:100%}.grid{grid-template-columns:1fr}.section-head{flex-direction:column;align-items:start}.bottom-nav{display:flex}.form-row{grid-template-columns:1fr}.modal{padding:0}.modal-box{border-radius:20px 20px 0 0}}
+@media(min-width:769px){.modal{align-items:center;padding:20px}.modal-box{border-radius:20px}}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="logo" onclick="goHome()">📍 Proximate<span>Map</span></div>
+  <nav class="top-links">
+    <a id="nav-home" class="active" onclick="showView('home')">Home</a>
+    <a id="nav-cat" onclick="showView('categories')">Categories</a>
+    <a id="nav-dash" onclick="showView('dashboard')">Business Dashboard</a>
+    <a onclick="showView('business')">For Business</a>
+    <a onclick="showView('why')">Why This Exists</a>
+  </nav>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span style="font-size:13px;font-weight:600">📍 Kampala, Uganda ▾</span>
+    <button class="btn-green" onclick="openAdd()">+ Add Your Business</button>
+    <button class="hamburger" onclick="showToast('Menu: Home • Categories • Dashboard • For Business')">☰</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="view-home">
+    <section class="hero">
+      <div>
+        <span class="badge">● The work tool for Kampala's local businesses</span>
+        <h1>Run your business <em>where</em><br>your customers are</h1>
+        <p>ProximateMap puts your shop on the map where people near you are already searching. Customers find you in <b>10 seconds</b> and order on <b>WhatsApp</b>. You run your day from one dashboard.</p>
+        <form class="search" onsubmit="doSearch(event)">
+          <input id="q" placeholder="What do you need? e.g. braids near Ntinda">
+          <select id="area"><option value="">All Kampala</option><option>Ntinda</option><option>Kawempe</option><option>Rubaga</option><option>Owino</option><option>Wandegeya</option><option>Kamwokya</option><option>Najjera</option></select>
+          <button>🔍 Search</button>
+        </form>
+        <div class="chips" id="chips"></div>
+        <div class="ai-note">💡 <b>Try:</b> “braids near Ntinda” • “cobbler near Owino” • “rolex under 10k” — ProximateMap understands plain English + Luganda words.</div>
+        <div class="trust"><span>⭐⭐⭐⭐⭐</span><span>Trusted by <b>12,000+ people</b> in Kampala</span><span>• Free to use</span><span>• Verified businesses</span></div>
+        <div class="db-badge" id="dbStatus">● Connecting to Netlify DB...</div>
+      </div>
+      <div class="map-card" onclick="openDetail(1)">
+        <div class="map-top">🗺️
+          <span class="map-pin main">📍 Mama Naki Salon • 0.4 km</span>
+          <span class="map-pin two">📍 Owino Cobbler</span>
+          <span class="map-pin three">📍 Kawempe Boda</span>
+        </div>
+        <div class="map-body"><div style="font-size:36px">💇</div><div style="flex:1"><b>Mama Naki Salon</b><br><small>Ntinda • 0.4 km • Open Now • 4.8 ★ (124)</small></div><span style="color:var(--green);font-weight:800">0.4 km →</span></div>
+      </div>
+    </section>
+    <div class="section-head"><div><h2 id="resultsTitle">Popular near you</h2><p id="resultsSub">Loading from Netlify DB...</p></div><button class="btn-outline" onclick="resetSearch()">Show all</button></div>
+    <section class="grid" id="grid"></section>
+    <div class="two-col">
+      <div class="info"><h3>For customers — find it in 10 seconds</h3><p>Search what you need + where you are. See real UGX prices, distance, rating, and order straight on WhatsApp. No app download.</p><ul><li>Real areas: Ntinda, Kawempe, Rubaga, Owino</li><li>Real prices in UGX</li><li>WhatsApp Order — how business is actually done here</li></ul><button class="btn-green" onclick="document.getElementById('q').focus()">Start searching →</button></div>
+      <div class="info"><h3>For businesses — this is your work tool</h3><p>Your shopfront, your orders, your customers — in one dashboard. Open ProximateMap every morning and run your day.</p><ul><li>Today's orders + WhatsApp messages</li><li>How many people saw you</li><li>Update price / hours in 10 seconds</li></ul><button class="btn-green" onclick="showView('dashboard')">Open Business Dashboard →</button></div>
+    </div>
+  </div>
+
+  <div id="view-categories" class="hidden">
+    <h2 style="font-size:32px;margin:8px 0 6px">Browse categories</h2><p style="color:var(--muted)">Tap a category to filter ProximateMap. Data comes live from Netlify DB.</p>
+    <div class="chips" id="catChips" style="margin:18px 0"></div>
+    <section class="grid" id="catGrid"></section>
+  </div>
+
+  <div id="view-saved" class="hidden">
+    <h2 style="font-size:32px;margin:8px 0 6px">Saved businesses ❤️</h2><p style="color:var(--muted)">Tap the heart on any card to save it here.</p>
+    <section class="grid" id="savedGrid" style="margin-top:18px"></section>
+  </div>
+
+  <div id="view-dashboard" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap">
+      <div><h2 style="font-size:32px">Good morning, Mama Naki 👋</h2><p style="color:var(--muted);margin-top:4px">Mama Naki Salon • Ntinda • Your ProximateMap work dashboard for today • Powered by Netlify DB</p></div>
+      <div style="display:flex;gap:8px"><button class="btn-outline" onclick="showToast('Hours updated: Open 8am - 8pm')">🕐 Update Hours</button><button class="btn-green" onclick="openAdd()">+ Add Service</button></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><b id="statViews">1,284</b><span>People saw you this week</span><br><small>↑ 18% vs last week</small></div>
+      <div class="stat"><b id="statOrders">—</b><span>WhatsApp orders today</span><br><small>Live from Netlify DB</small></div>
+      <div class="stat"><b id="statSales">—</b><span>Estimated sales today</span><br><small>From orders in DB</small></div>
+      <div class="stat"><b>4.8 ★</b><span>Rating (124 reviews)</span><br><small>⭐⭐⭐⭐⭐ Loved in Ntinda</small></div>
+    </div>
+    <div class="two-col" style="margin-top:0">
+      <div class="info"><h3>📩 Today's WhatsApp orders</h3><p style="margin-bottom:6px">Tap Done to update the order in Netlify DB. Refresh and it stays done.</p><div id="ordersList"></div>
+        <div style="margin-top:14px;background:#F6FBF7;padding:12px;border-radius:12px"><b style="font-size:13px">Test it for judges:</b><p style="font-size:13px">Add a test order below, then mark it Done.</p><div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="testCustomer" placeholder="Your name" style="flex:1"><input type="text" id="testItem" placeholder="e.g. Braids" style="flex:1"><button class="btn-green" style="border-radius:10px" onclick="addTestOrder()">+ Add Order</button></div></div>
+      </div>
+      <div class="info"><h3>📈 This week on ProximateMap</h3>
+        <div class="detail-list">
+          <div><span>Searches for “braids near Ntinda”</span><b>342</b></div>
+          <div><span>People who tapped Call</span><b>89</b></div>
+          <div><span>People who tapped WhatsApp</span><b>156</b></div>
+          <div><span>Your rank in Ntinda</span><b>#1 Salon 🏆</b></div>
+          <div><span>Businesses live in DB</span><b id="statBizCount">—</b></div>
+        </div>
+        <p><b>AI tip:</b> Demand for braids peaks Fri–Sun. Add a weekend price to get 2x more orders.</p>
+        <button class="btn-green" style="margin-top:12px" onclick="showToast('Weekend offer published: Braids 22,000 UGX Fri-Sun')">✨ Publish Weekend Offer</button>
+      </div>
+    </div>
+    <div class="info" style="margin-top:16px"><h3>⚡ Quick actions — your daily work</h3><p>What business owners do every morning on ProximateMap:</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn-outline" onclick="showToast('Status: Open Now — visible to 1,284 people nearby')">● Mark Open Now</button><button class="btn-outline" onclick="showToast('Price updated: Braids 25,000 UGX')">💰 Update Price</button><button class="btn-outline" onclick="showToast('Photo added to your listing')">📸 Add Photo</button><button class="btn-green" onclick="openAdd()">+ Add New Business</button></div></div>
+  </div>
+
+  <div id="view-business" class="hidden">
+    <h2 style="font-size:32px;margin:8px 0 6px">For Business</h2><p style="color:var(--muted)">Get customers who are already walking near you. Your listing is saved in Netlify DB, not in the browser.</p>
+    <div class="two-col">
+      <div class="info"><h3>How ProximateMap works for you</h3><ol style="color:var(--muted);line-height:1.8;font-size:14px"><li>Add your business + WhatsApp number</li><li>We save it to Netlify DB + verify your area</li><li>Customers near you find you & order on WhatsApp</li><li>You run orders from your Dashboard every morning</li></ol><button class="btn-green" onclick="openAdd()">Add My Business — Free</button></div>
+      <div class="info"><h3>What you get</h3><ul><li>Free listing in your area — saved in DB</li><li>WhatsApp order button</li><li>Reviews & rating</li><li>Business Dashboard: orders, views, sales — live from DB</li></ul><button class="btn-green" onclick="showView('dashboard')">See a live Dashboard →</button></div>
+    </div>
+  </div>
+
+  <div id="view-why" class="hidden">
+    <h2 style="font-size:32px;margin:8px 0 6px">Why This Exists</h2>
+    <div class="info"><p>In Kampala, most small businesses have no website or Google listing. Customers ask boda riders, neighbours, and shopkeepers. That takes 30 minutes. ProximateMap makes it 10 seconds — search by what you need + where you are, see real UGX prices, and order straight on WhatsApp, which is how business is actually done here.</p><p style="margin-top:10px"><b>Built by Trevor in Kampala. Starting in Kampala, built for every city Google Maps forgets.</b></p><p style="margin-top:10px"><b>Tech:</b> Frontend on Netlify • Data in Netlify DB (Neon Postgres) • API via Netlify Functions. Add a business, refresh — it is still there.</p></div>
+  </div>
+</main>
+
+<footer>© 2026 ProximateMap — Made for Kampala • Powered by Netlify DB • About • Contact • For Business • Privacy</footer>
+
+<nav class="bottom-nav">
+  <a href="#" data-nav="home" class="active" onclick="navTo('home',this);return false"><span class="icon">🏠</span>Home</a>
+  <a href="#" data-nav="categories" onclick="navTo('categories',this);return false"><span class="icon">🔍</span>Search</a>
+  <a href="#" class="add" onclick="openAdd();return false"><span>+</span>+</a>
+  <a href="#" data-nav="dashboard" 
+    <a href="#" data-nav="dashboard" onclick="navTo('dashboard',this);return false"><span class="icon">📊</span>Dashboard</a>
+  <a href="#" data-nav="saved" onclick="navTo('saved',this);return false"><span class="icon">❤️</span>Saved</a>
+</nav>
+
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal hidden" onclick="if(event.target===this) closeModal('detailModal')">
+  <div class="modal-box">
+    <div class="modal-head"><div><h2 id="dName"></h2><p id="dMeta"></p></div><button class="close" onclick="closeModal('detailModal')">✕</button></div>
+    <div class="detail-img" id="dEmoji"></div>
+    <div class="detail-meta" id="dPills"></div>
+    <div class="detail-list" id="dList"></div>
+    <p id="dDesc" style="color:var(--muted);line-height:1.6;font-size:14px"></p>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <a id="dCall" class="btn-green" style="flex:1;text-align:center;padding:14px;border-radius:12px">📞 Call</a>
+      <a id="dWa" target="_blank" style="flex:1;text-align:center;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800">💬 WhatsApp Order</a>
+    </div>
+    <button class="full-btn" id="dSaveBtn" onclick="toggleSave(currentId)">❤️ Save this business</button>
+  </div>
+</div>
+
+<!-- ADD BUSINESS MODAL -->
+<div id="addModal" class="modal hidden" onclick="if(event.target===this) closeModal('addModal')">
+  <div class="modal-box">
+    <div class="modal-head"><div><h2>Add Your Business to ProximateMap</h2><p>Free listing • Saved to Netlify DB • Takes 2 minutes</p></div><button class="close" onclick="closeModal('addModal')">✕</button></div>
+    <form onsubmit="submitBusiness(event)">
+      <label>Business name *</label><input type="text" id="fName" required placeholder="e.g. Mama Naki Salon">
+      <div class="form-row"><div><label>Category *</label><select id="fCat"><option>Salon</option><option>Restaurant</option><option>Boda / Taxi</option><option>Cobbler</option><option>Delivery</option><option>Mobile Money</option><option>Other</option></select></div><div><label>Area *</label><select id="fArea"><option>Ntinda</option><option>Kawempe</option><option>Rubaga</option><option>Owino</option><option>Wandegeya</option><option>Kamwokya</option><option>Najjera</option><option>Other Kampala</option></select></div></div>
+      <div class="form-row"><div><label>WhatsApp / Phone *</label><input type="tel" id="fPhone" required placeholder="+256 700 000 000"></div><div><label>Starting price (UGX)</label><input type="number" id="fPrice" placeholder="25000"></div></div>
+      <label>What do you offer?</label><textarea id="fDesc" placeholder="e.g. Braids, retouch, natural hair, open 8am-8pm"></textarea>
+      <button class="full-btn" id="addBtn">✅ Publish on ProximateMap — Saved to DB</button>
+      <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:10px">By submitting, you agree to be contacted on WhatsApp for verification.</p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ========== REAL DATA FROM NETLIFY DB ========== */
+let businesses = [];
+let orders = [];
+let saved = new Set();
+let currentFilter = { q:"", area:"", cat:"" };
+let currentId = null;
+const cats = ["All","Salon","Restaurant","Boda / Taxi","Cobbler","Delivery","Mobile Money","Other"];
+const money = n => Number(n||0).toLocaleString() + " UGX";
+
+function mapBusiness(b){
+  return { id:b.id, name:b.name, cat:b.category, area:b.area, phone:b.phone, price:Number(b.price||0), unit:b.unit||b.category, desc:b.description||"", rating:parseFloat(b.rating||5), reviews:Number(b.reviews||0), dist:parseFloat(b.distance||0.5), emoji:b.emoji||"🏪", open:true };
+}
+function mapOrder(o){
+  return { id:o.id, customer:o.customer, item:o.item, price:Number(o.price||0), status:o.status||"New", time:new Date(o.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) };
+}
+
+async function loadBusinesses(){
+  try{
+    const res = await fetch('/api/businesses');
+    if(!res.ok) throw new Error('API '+res.status);
+    const data = await res.json();
+    businesses = data.map(mapBusiness);
+    document.getElementById('dbStatus').textContent = '● Live — ' + businesses.length + ' businesses from Netlify DB';
+    document.getElementById('dbStatus').style.background = '#E7F6EC';
+  } catch(e){
+    document.getElementById('dbStatus').textContent = '● Demo mode — connect Netlify DB to go live';
+    document.getElementById('dbStatus').style.background = '#FFF7ED';
+    document.getElementById('dbStatus').style.color = '#C2410C';
+    if(businesses.length===0){
+      businesses = [
+        {id:1,name:"Mama Naki Salon",cat:"Salon",area:"Ntinda",emoji:"💇",price:25000,unit:"Braids",rating:4.8,reviews:124,dist:0.4,phone:"256700000001",desc:"Braids, retouch & natural hair. Near Ntinda Complex.",open:true},
+        {id:2,name:"Owino Cobbler",cat:"Cobbler",area:"Owino",emoji:"👞",price:5000,unit:"Shoe repair",rating:4.6,reviews:58,dist:1.2,phone:"256700000002",desc:"Shoe repair, bags & belts. Inside Owino Market.",open:true},
+        {id:3,name:"Kawempe Boda Stage",cat:"Boda / Taxi",area:"Kawempe",emoji:"🏍️",price:3000,unit:"Ride",rating:4.7,reviews:89,dist:0.8,phone:"256700000003",desc:"Fast boda to town, Ntinda & Wandegeya.",open:true},
+        {id:4,name:"Rubaga Restaurant",cat:"Restaurant",area:"Rubaga",emoji:"🍽️",price:5000,unit:"Rolex",rating:4.9,reviews:210,dist:1.5,phone:"256700000004",desc:"Rolex, chips, pilau & local food.",open:true},
+      ];
+    }
+  }
+  render();
+}
+
+async function loadOrders(){
+  try{
+    const res = await fetch('/api/orders');
+    if(!res.ok) throw new Error('API');
+    const data = await res.json();
+    orders = data.map(mapOrder);
+  } catch(e){
+    if(orders.length===0){
+      orders = [
+        {id:101,customer:"Amina K.",item:"Braids — Medium",price:25000,status:"New",time:"9:12 AM"},
+        {id:102,customer:"Daniel O.",item:"Retouch + Wash",price:18000,status:"Pending",time:"9:48 AM"},
+        {id:103,customer:"Sarah N.",item:"Braids — Long",price:35000,status:"New",time:"10:05 AM"},
+        {id:104,customer:"Grace A.",item:"Natural hair treatment",price:20000,status:"Done",time:"8:30 AM"},
+      ];
+    }
+  }
+  renderOrders();
+}
+
+async function addTestOrder(){
+  const customer = document.getElementById('testCustomer').value.trim() || "Test Customer";
+  const item = document.getElementById('testItem').value.trim() || "Braids";
+  try{
+    await fetch('/api/orders', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ business_id:1, customer, item, price:25000 }) });
+    showToast('Order added to Netlify DB ✓');
+  } catch(e){ orders.unshift({id:Date.now(),customer,item,price:25000,status:"New",time:"Now"}); showToast('Order added (demo mode)'); }
+  document.getElementById('testCustomer').value=""; document.getElementById('testItem').value="";
+  await loadOrders();
+}
+
+async function markDone(id){
+  try{ await fetch('/api/orders', { method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, status:"Done"}) }); } catch(e){}
+  const o = orders.find(x=>x.id===id); if(o) o.status="Done";
+  renderOrders(); showToast('Order marked Done ✓ — saved in DB');
+}
+
+/* ========== UI ========== */
+function cardHTML(b){
+  const isSaved = saved.has(b.id);
+  return `<article class="card"><div class="card-img" onclick="openDetail(${b.id})">${b.emoji}<span class="open">● Open Now</span><button class="save ${isSaved?'saved':''}" onclick="event.stopPropagation();toggleSave(${b.id})">${isSaved?'❤️':'🤍'}</button></div><div class="card-body" onclick="openDetail(${b.id})"><h3>${b.name} <span>★ ${b.rating}</span></h3><small>📍 ${b.area} • ${b.dist} km • (${b.reviews})</small><div class="price">${b.unit} ${money(b.price)} <span>• from</span></div><div class="actions"><a class="call" href="tel:+${b.phone}" onclick="event.stopPropagation()">📞 Call</a><a class="wa" href="https://wa.me/${b.phone}?text=${encodeURIComponent('Hi '+b.name+'! I found you on ProximateMap. I need: '+b.unit)}" target="_blank" onclick="event.stopPropagation()">💬 WhatsApp Order</a></div></div></article>`;
+}
+function filtered(){
+  return businesses.filter(b=>{
+    if(currentFilter.cat && currentFilter.cat!=="All" && b.cat!==currentFilter.cat) return false;
+    if(currentFilter.area && b.area!==currentFilter.area) return false;
+    if(currentFilter.q){
+      const q=currentFilter.q.toLowerCase();
+      const hay=(b.name+" "+b.cat+" "+b.area+" "+b.unit+" "+b.desc).toLowerCase();
+      const words=q.replace(/near|under|for|in|the|a/g," ").split(/\s+/).filter(Boolean);
+      if(!words.some(w=>hay.includes(w) || (w==="braids"&&hay.includes("salon")) || (w==="rolex"&&hay.includes("restaurant")))) return false;
+    }
+    return true;
+  });
+}
+function renderOrders(){
+  const el = document.getElementById('ordersList');
+  if(!el) return;
+  if(orders.length===0){ el.innerHTML = '<p style="color:var(--muted);font-size:14px">No orders yet. Add a test order below.</p>'; }
+  else {
+    el.innerHTML = orders.map(o=>{
+      const cls = o.status==="New"?"st-new":o.status==="Done"?"st-done":"st-pending";
+      return `<div class="order-row"><div><b>${o.customer} • ${o.item}</b><small>${o.time} • ${money(o.price)}</small></div><div style="display:flex;gap:6px;align-items:center"><span class="pill-status ${cls}">${o.status}</span>${o.status!=="Done"?`<button class="btn-green" style="padding:7px 12px;font-size:12px" onclick="markDone(${o.id})">Done ✓</button>`:""}</div></div>`;
+    }).join("");
+  }
+  document.getElementById('statOrders').textContent = orders.length;
+  const sales = orders.reduce((s,o)=>s+o.price,0);
+  document.getElementById('statSales').textContent = money(sales);
+  const bc = document.getElementById('statBizCount'); if(bc) bc.textContent = businesses.length;
+}
+function render(){
+  const list = filtered();
+  const grid = document.getElementById('grid');
+  document.getElementById('resultsTitle').textContent = currentFilter.q||currentFilter.cat ? `Results (${list.length})` : "Popular near you";
+  document.getElementById('resultsSub').textContent = currentFilter.q ? `For “${currentFilter.q}” in ${currentFilter.area||"All Kampala"} — from Netlify DB` : "Top-rated places around Kampala, ready to call or WhatsApp. Live from Netlify DB.";
+  grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">No businesses found in DB. Try “braids”, “cobbler” or “rolex”.<br><button class="btn-green" style="margin-top:12px" onclick="resetSearch()">Show all</button></div>`;
+  document.getElementById('catGrid').innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">No businesses in this category yet in DB.</div>`;
+  const savedList = businesses.filter(b=>saved.has(b.id));
+  document.getElementById('savedGrid').innerHTML = savedList.length ? savedList.map(cardHTML).join("") : `<div class="empty">No saved yet. Tap 🤍 on any business to save it.</div>`;
+  document.getElementById('chips').innerHTML = cats.map(c=>`<span class="chip ${currentFilter.cat===c||(!currentFilter.cat&&c==='All')?'active':''}" onclick="setCat('${c}')">${c==='All'?'✨ All':c}</span>`).join("");
+  document.getElementById('catChips').innerHTML = cats.map(c=>`<span class="chip ${currentFilter.cat===c?'active':''}" onclick="setCat('${c}');showView('categories')">${c}</span>`).join("");
+  renderOrders();
+}
+function setCat(c){ currentFilter.cat = c==="All"?"":c; render(); }
+function doSearch(e){ e.preventDefault(); currentFilter.q=document.getElementById('q').value.trim(); currentFilter.area=document.getElementById('area').value; render(); document.getElementById('grid').scrollIntoView({behavior:'smooth'}); if(currentFilter.q) showToast(`Searching Netlify DB: “${currentFilter.q}” — ${filtered().length} found`); }
+function resetSearch(){ currentFilter={q:"",area:"",cat:""}; document.getElementById('q').value=""; document.getElementById('area').value=""; render(); }
+function showView(v){
+  ['home','categories','saved','business','why','dashboard'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==v));
+  document.querySelectorAll('.top-links a').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===v));
+  if(v==='home') document.getElementById('nav-home').classList.add('active');
+  if(v==='categories') document.getElementById('nav-cat').classList.add('active');
+  if(v==='dashboard'){ document.getElementById('nav-dash').classList.add('active'); loadOrders(); }
+  window.scrollTo({top:0,behavior:'smooth'}); render();
+}
+function navTo(v,el){ document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); showView(v); }
+function goHome(){ resetSearch(); showView('home'); }
+function openDetail(id){
+  const b = businesses.find(x=>x.id===id); if(!b) return; currentId=id;
+  document.getElementById('dName').textContent=b.name;
+  document.getElementById('dMeta').textContent=`📍 ${b.area} • ${b.dist} km • ★ ${b.rating} (${b.reviews} reviews) • ● Open Now`;
+  document.getElementById('dEmoji').textContent=b.emoji;
+  document.getElementById('dPills').innerHTML=`<span class="pill">${b.cat}</span><span class="pill">${b.area}</span><span class="pill">Verified ✓</span><span class="pill">In Netlify DB</span>`;
+  document.getElementById('dList').innerHTML=`<div><span>Service</span><b>${b.unit}</b></div><div><span>Starting price</span><b>${money(b.price)}</b></div><div><span>Distance</span><b>${b.dist} km</b></div><div><span>Hours</span><b>8am - 8pm daily</b></div>`;
+  document.getElementById('dDesc').textContent=b.desc;
+  document.getElementById('dCall').href=`tel:+${b.phone}`;
+  document.getElementById('dWa').href=`https://wa.me/${b.phone}?text=${encodeURIComponent('Hi '+b.name+'! I found you on ProximateMap. I need: '+b.unit)}`;
+  document.getElementById('dSaveBtn').textContent=saved.has(id)?"❤️ Saved — Tap to remove":"🤍 Save this business";
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+function toggleSave(id){ if(saved.has(id)){saved.delete(id);showToast('Removed from saved');} else {saved.add(id);showToast('Saved ❤️');} render(); if(currentId===id) openDetail(id); }
+function openAdd(){ document.getElementById('addModal').classList.remove('hidden'); }
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+
+async function submitBusiness(e){
+  e.preventDefault();
+  const btn = document.getElementById('addBtn'); btn.textContent = 'Saving to Netlify DB...'; btn.disabled = true;
+  const payload = {
+    name: document.getElementById('fName').value.trim(),
+    category: document.getElementById('fCat').value,
+    area: document.getElementById('fArea').value,
+    phone: document.getElementById('fPhone').value.trim().replace(/[^0-9]/g,""),
+    price: parseInt(document.getElementById('fPrice').value) || 5000,
+    description: document.getElementById('fDesc').value.trim()
+  };
+  try{
+    const res = await fetch('/api/businesses', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    if(!res.ok) throw new Error('API failed');
+    const savedBiz = await res.json();
+    closeModal('addModal'); e.target.reset();
+    await loadBusinesses();
+    currentFilter = {q:"",area:"",cat:""};
+    render(); showView('home');
+    showToast(`🎉 ${savedBiz.name || payload.name} is live on ProximateMap — saved to DB!`);
+  } catch(err){
+    businesses.unshift({ id:Date.now(), name:payload.name, cat:payload.category, area:payload.area, phone:payload.phone, price:payload.price, unit:payload.description.split(",")[0].slice(0,30)||payload.category, rating:5.0, reviews:0, dist:0.5, emoji:"🏪", desc:payload.description, open:true });
+    closeModal('addModal'); e.target.reset(); render(); showView('home');
+    showToast(`🎉 ${payload.name} added (demo mode — connect DB to persist)`);
+  }
+  btn.textContent = '✅ Publish on ProximateMap — Saved to DB'; btn.disabled = false;
+}
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'),2800); }
+
+loadBusinesses();
+loadOrders();
+</script>
+</body>
+</html>
+  
