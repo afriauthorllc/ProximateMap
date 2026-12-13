@@ -90,6 +90,23 @@ textarea{min-height:70px;resize:vertical}
 .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:12px;min-width:64px}
 .bottom-nav a.active{color:var(--green);background:var(--green2)}
 .bottom-nav .icon{font-size:20px;line-height:1}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon-sm{width:16px;height:16px}
+.icon-lg{width:24px;height:24px}
+.icon-xl{width:44px;height:44px}
+.map-top>.icon-xl{width:64px;height:64px;color:#6E9D82}
+.map-pin .icon{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.card-img>.icon-xl{width:52px;height:52px;color:#4B8063}
+.detail-img>.icon-xl{width:72px;height:72px;color:#4B8063}
+.save .icon{width:17px;height:17px}
+.save.saved{color:#E11D48}
+.save.saved .icon{fill:currentColor}
+.heading-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:-4px;margin-right:8px;color:var(--green)}
+.heading-icon .icon{width:22px;height:22px}
+.search button{display:flex;align-items:center;justify-content:center;gap:7px}
+.hamburger{width:38px;height:38px}
+.bottom-nav .icon{width:21px;height:21px;fill:none;stroke:currentColor}
+.bottom-nav .add .icon{width:24px;height:24px}
 .bottom-nav .add{position:relative;top:-22px;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:4px solid var(--bg);box-shadow:0 8px 18px rgba(14,159,90,.35)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--dark);color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .db-badge{display:inline-flex;gap:6px;align-items:center;background:#E7F6EC;color:#0E9F5A;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;margin-top:10px}
@@ -100,8 +117,39 @@ textarea{min-height:70px;resize:vertical}
 </head>
 <body>
 
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M8.5 14.5a7 7 0 1 1 7 0c-.9.7-1.5 1.7-1.5 2.5h-4c0-.8-.6-1.8-1.5-2.5Z"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3V6Z"/><path d="M8 3v15M16 6v15"/></symbol>
+    <symbol id="icon-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 11 11M8.5 15.5l11-11"/></symbol>
+    <symbol id="icon-salon" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M8 21v-6l-2-4M16 21v-6l2-4M8 15h8M12 10v11"/></symbol>
+    <symbol id="icon-shoe" viewBox="0 0 24 24"><path d="M4 15c3 1 5-1 7-4l2-3 3 2c2 2 4 3 4 6v2H4v-3Z"/><path d="M4 18h16M7 15h1"/></symbol>
+    <symbol id="icon-boda" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-5 2 5h3M13 12l3-4h3M9 14l-2-3h4"/></symbol>
+    <symbol id="icon-restaurant" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M15 3v18M15 3c4 2 4 8 0 8"/></symbol>
+    <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-7h6v7"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-7h6v7"/></symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="icon-trending" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3.4-1.4-6-4-7.4-7.4l2-2-1.6-4Z"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-5 2 2-5a8 8 0 1 1 17-5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="icon-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M7 9v6M17 9v6"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6v4"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </defs>
+</svg>
+
 <header class="topnav">
-  <div class="logo" onclick="goHome()">📍 Proximate<span>Map</span></div>
+  <div class="logo" onclick="goHome()"><svg class="icon icon-lg"><use href="#icon-pin"></use></svg> Proximate<span>Map</span></div>
   <nav class="top-links">
     <a id="nav-home" class="active" onclick="showView('home')">Home</a>
     <a id="nav-cat" onclick="showView('categories')">Categories</a>
@@ -110,9 +158,9 @@ textarea{min-height:70px;resize:vertical}
     <a onclick="showView('why')">Why This Exists</a>
   </nav>
   <div style="display:flex;gap:10px;align-items:center">
-    <span style="font-size:13px;font-weight:600">📍 Kampala, Uganda ▾</span>
+    <span style="font-size:13px;font-weight:600"><svg class="icon icon-sm"><use href="#icon-pin"></use></svg> Kampala, Uganda ▾</span>
     <button class="btn-green" onclick="openAdd()">+ Add Your Business</button>
-    <button class="hamburger" onclick="showToast('Menu: Home • Categories • Dashboard • For Business')">☰</button>
+    <button class="hamburger" onclick="showToast('Menu: Home • Categories • Dashboard • For Business')"><svg class="icon icon-lg"><use href="#icon-menu"></use></svg></button>
   </div>
 </header>
 
@@ -126,20 +174,20 @@ textarea{min-height:70px;resize:vertical}
         <form class="search" onsubmit="doSearch(event)">
           <input id="q" placeholder="What do you need? e.g. braids near Ntinda">
           <select id="area"><option value="">All Kampala</option><option>Ntinda</option><option>Kawempe</option><option>Rubaga</option><option>Owino</option><option>Wandegeya</option><option>Kamwokya</option><option>Najjera</option></select>
-          <button>🔍 Search</button>
+          <button><svg class="icon icon-sm"><use href="#icon-search"></use></svg> Search</button>
         </form>
         <div class="chips" id="chips"></div>
-        <div class="ai-note">💡 <b>Try:</b> “braids near Ntinda” • “cobbler near Owino” • “rolex under 10k” — ProximateMap understands plain English + Luganda words.</div>
-        <div class="trust"><span>⭐⭐⭐⭐⭐</span><span>Trusted by <b>12,000+ people</b> in Kampala</span><span>• Free to use</span><span>• Verified businesses</span></div>
+        <div class="ai-note"><svg class="icon icon-sm"><use href="#icon-lightbulb"></use></svg> <b>Try:</b> “braids near Ntinda” • “cobbler near Owino” • “rolex under 10k” — ProximateMap understands plain English + Luganda words.</div>
+        <div class="trust"><span><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg></span><span>Trusted by <b>12,000+ people</b> in Kampala</span><span>• Free to use</span><span>• Verified businesses</span></div>
         <div class="db-badge" id="dbStatus">● Connecting to Netlify DB...</div>
       </div>
       <div class="map-card" onclick="openDetail(1)">
-        <div class="map-top">🗺️
-          <span class="map-pin main">📍 Mama Naki Salon • 0.4 km</span>
-          <span class="map-pin two">📍 Owino Cobbler</span>
-          <span class="map-pin three">📍 Kawempe Boda</span>
+        <div class="map-top"><svg class="icon icon-xl"><use href="#icon-map"></use></svg>
+          <span class="map-pin main"><svg class="icon"><use href="#icon-pin"></use></svg>Mama Naki Salon • 0.4 km</span>
+          <span class="map-pin two"><svg class="icon"><use href="#icon-pin"></use></svg>Owino Cobbler</span>
+          <span class="map-pin three"><svg class="icon"><use href="#icon-pin"></use></svg>Kawempe Boda</span>
         </div>
-        <div class="map-body"><div style="font-size:36px">💇</div><div style="flex:1"><b>Mama Naki Salon</b><br><small>Ntinda • 0.4 km • Open Now • 4.8 ★ (124)</small></div><span style="color:var(--green);font-weight:800">0.4 km →</span></div>
+        <div class="map-body"><div><svg class="icon icon-xl"><use href="#icon-salon"></use></svg></div><div style="flex:1"><b>Mama Naki Salon</b><br><small>Ntinda • 0.4 km • Open Now • 4.8 ★ (124)</small></div><span style="color:var(--green);font-weight:800">0.4 km →</span></div>
       </div>
     </section>
     <div class="section-head"><div><h2 id="resultsTitle">Popular near you</h2><p id="resultsSub">Loading from Netlify DB...</p></div><button class="btn-outline" onclick="resetSearch()">Show all</button></div>
@@ -157,38 +205,38 @@ textarea{min-height:70px;resize:vertical}
   </div>
 
   <div id="view-saved" class="hidden">
-    <h2 style="font-size:32px;margin:8px 0 6px">Saved businesses ❤️</h2><p style="color:var(--muted)">Tap the heart on any card to save it here.</p>
+    <h2 style="font-size:32px;margin:8px 0 6px">Saved businesses <svg class="icon icon-lg"><use href="#icon-heart"></use></svg></h2><p style="color:var(--muted)">Tap the heart on any card to save it here.</p>
     <section class="grid" id="savedGrid" style="margin-top:18px"></section>
   </div>
 
   <div id="view-dashboard" class="hidden">
     <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap">
-      <div><h2 style="font-size:32px">Good morning, Mama Naki 👋</h2><p style="color:var(--muted);margin-top:4px">Mama Naki Salon • Ntinda • Your ProximateMap work dashboard for today • Powered by Netlify DB</p></div>
-      <div style="display:flex;gap:8px"><button class="btn-outline" onclick="showToast('Hours updated: Open 8am - 8pm')">🕐 Update Hours</button><button class="btn-green" onclick="openAdd()">+ Add Service</button></div>
+      <div><h2 style="font-size:32px">Good morning, Mama Naki</h2><p style="color:var(--muted);margin-top:4px">Mama Naki Salon • Ntinda • Your ProximateMap work dashboard for today • Powered by Netlify DB</p></div>
+      <div style="display:flex;gap:8px"><button class="btn-outline" onclick="showToast('Hours updated: Open 8am - 8pm')"><svg class="icon icon-sm"><use href="#icon-clock"></use></svg> Update Hours</button><button class="btn-green" onclick="openAdd()">+ Add Service</button></div>
     </div>
     <div class="stat-grid">
       <div class="stat"><b id="statViews">1,284</b><span>People saw you this week</span><br><small>↑ 18% vs last week</small></div>
       <div class="stat"><b id="statOrders">—</b><span>WhatsApp orders today</span><br><small>Live from Netlify DB</small></div>
       <div class="stat"><b id="statSales">—</b><span>Estimated sales today</span><br><small>From orders in DB</small></div>
-      <div class="stat"><b>4.8 ★</b><span>Rating (124 reviews)</span><br><small>⭐⭐⭐⭐⭐ Loved in Ntinda</small></div>
+      <div class="stat"><b>4.8 <svg class="icon icon-sm"><use href="#icon-star"></use></svg></b><span>Rating (124 reviews)</span><br><small><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg><svg class="icon icon-sm"><use href="#icon-star"></use></svg> Loved in Ntinda</small></div>
     </div>
     <div class="two-col" style="margin-top:0">
-      <div class="info"><h3>📩 Today's WhatsApp orders</h3><p style="margin-bottom:6px">Tap Done to update the order in Netlify DB. Refresh and it stays done.</p><div id="ordersList"></div>
+      <div class="info"><h3><span class="heading-icon"><svg class="icon"><use href="#icon-mail"></use></svg></span>Today's WhatsApp orders</h3><p style="margin-bottom:6px">Tap Done to update the order in Netlify DB. Refresh and it stays done.</p><div id="ordersList"></div>
         <div style="margin-top:14px;background:#F6FBF7;padding:12px;border-radius:12px"><b style="font-size:13px">Test it for judges:</b><p style="font-size:13px">Add a test order below, then mark it Done.</p><div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="testCustomer" placeholder="Your name" style="flex:1"><input type="text" id="testItem" placeholder="e.g. Braids" style="flex:1"><button class="btn-green" style="border-radius:10px" onclick="addTestOrder()">+ Add Order</button></div></div>
       </div>
-      <div class="info"><h3>📈 This week on ProximateMap</h3>
+      <div class="info"><h3><span class="heading-icon"><svg class="icon"><use href="#icon-trending"></use></svg></span>This week on ProximateMap</h3>
         <div class="detail-list">
           <div><span>Searches for “braids near Ntinda”</span><b>342</b></div>
           <div><span>People who tapped Call</span><b>89</b></div>
           <div><span>People who tapped WhatsApp</span><b>156</b></div>
-          <div><span>Your rank in Ntinda</span><b>#1 Salon 🏆</b></div>
+          <div><span>Your rank in Ntinda</span><b>#1 Salon <svg class="icon icon-sm"><use href="#icon-trophy"></use></svg></b></div>
           <div><span>Businesses live in DB</span><b id="statBizCount">—</b></div>
         </div>
         <p><b>AI tip:</b> Demand for braids peaks Fri–Sun. Add a weekend price to get 2x more orders.</p>
-        <button class="btn-green" style="margin-top:12px" onclick="showToast('Weekend offer published: Braids 22,000 UGX Fri-Sun')">✨ Publish Weekend Offer</button>
+        <button class="btn-green" style="margin-top:12px" onclick="showToast('Weekend offer published: Braids 22,000 UGX Fri-Sun')"><svg class="icon icon-sm"><use href="#icon-sparkles"></use></svg> Publish Weekend Offer</button>
       </div>
     </div>
-    <div class="info" style="margin-top:16px"><h3>⚡ Quick actions — your daily work</h3><p>What business owners do every morning on ProximateMap:</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn-outline" onclick="showToast('Status: Open Now — visible to 1,284 people nearby')">● Mark Open Now</button><button class="btn-outline" onclick="showToast('Price updated: Braids 25,000 UGX')">💰 Update Price</button><button class="btn-outline" onclick="showToast('Photo added to your listing')">📸 Add Photo</button><button class="btn-green" onclick="openAdd()">+ Add New Business</button></div></div>
+    <div class="info" style="margin-top:16px"><h3><span class="heading-icon"><svg class="icon"><use href="#icon-bolt"></use></svg></span>Quick actions — your daily work</h3><p>What business owners do every morning on ProximateMap:</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn-outline" onclick="showToast('Status: Open Now — visible to 1,284 people nearby')">● Mark Open Now</button><button class="btn-outline" onclick="showToast('Price updated: Braids 25,000 UGX')"><svg class="icon icon-sm"><use href="#icon-money"></use></svg> Update Price</button><button class="btn-outline" onclick="showToast('Photo added to your listing')"><svg class="icon icon-sm"><use href="#icon-camera"></use></svg> Add Photo</button><button class="btn-green" onclick="openAdd()">+ Add New Business</button></div></div>
   </div>
 
   <div id="view-business" class="hidden">
@@ -208,40 +256,39 @@ textarea{min-height:70px;resize:vertical}
 <footer>© 2026 ProximateMap — Made for Kampala • Powered by Netlify DB • About • Contact • For Business • Privacy</footer>
 
 <nav class="bottom-nav">
-  <a href="#" data-nav="home" class="active" onclick="navTo('home',this);return false"><span class="icon">🏠</span>Home</a>
-  <a href="#" data-nav="categories" onclick="navTo('categories',this);return false"><span class="icon">🔍</span>Search</a>
-  <a href="#" class="add" onclick="openAdd();return false"><span>+</span>+</a>
-  <a href="#" data-nav="dashboard" 
-    <a href="#" data-nav="dashboard" onclick="navTo('dashboard',this);return false"><span class="icon">📊</span>Dashboard</a>
-  <a href="#" data-nav="saved" onclick="navTo('saved',this);return false"><span class="icon">❤️</span>Saved</a>
+  <a href="#" data-nav="home" class="active" onclick="navTo('home',this);return false"><svg class="icon"><use href="#icon-home"></use></svg>Home</a>
+  <a href="#" data-nav="categories" onclick="navTo('categories',this);return false"><svg class="icon"><use href="#icon-search"></use></svg>Search</a>
+  <a href="#" class="add" onclick="openAdd();return false"><svg class="icon"><use href="#icon-store"></use></svg></a>
+  <a href="#" data-nav="dashboard" onclick="navTo('dashboard',this);return false"><svg class="icon"><use href="#icon-dashboard"></use></svg>Dashboard</a>
+  <a href="#" data-nav="saved" onclick="navTo('saved',this);return false"><svg class="icon"><use href="#icon-heart"></use></svg>Saved</a>
 </nav>
 
 <!-- DETAIL MODAL -->
 <div id="detailModal" class="modal hidden" onclick="if(event.target===this) closeModal('detailModal')">
   <div class="modal-box">
-    <div class="modal-head"><div><h2 id="dName"></h2><p id="dMeta"></p></div><button class="close" onclick="closeModal('detailModal')">✕</button></div>
+    <div class="modal-head"><div><h2 id="dName"></h2><p id="dMeta"></p></div><button class="close" onclick="closeModal('detailModal')"><svg class="icon icon-sm"><use href="#icon-close"></use></svg></button></div>
     <div class="detail-img" id="dEmoji"></div>
     <div class="detail-meta" id="dPills"></div>
     <div class="detail-list" id="dList"></div>
     <p id="dDesc" style="color:var(--muted);line-height:1.6;font-size:14px"></p>
     <div style="display:flex;gap:10px;margin-top:16px">
-      <a id="dCall" class="btn-green" style="flex:1;text-align:center;padding:14px;border-radius:12px">📞 Call</a>
-      <a id="dWa" target="_blank" style="flex:1;text-align:center;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800">💬 WhatsApp Order</a>
+      <a id="dCall" class="btn-green" style="flex:1;text-align:center;padding:14px;border-radius:12px"><svg class="icon icon-sm"><use href="#icon-phone"></use></svg> Call</a>
+      <a id="dWa" target="_blank" style="flex:1;text-align:center;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800"><svg class="icon icon-sm"><use href="#icon-message"></use></svg> WhatsApp Order</a>
     </div>
-    <button class="full-btn" id="dSaveBtn" onclick="toggleSave(currentId)">❤️ Save this business</button>
+    <button class="full-btn" id="dSaveBtn" onclick="toggleSave(currentId)"><svg class="icon icon-sm"><use href="#icon-heart"></use></svg> Save this business</button>
   </div>
 </div>
 
 <!-- ADD BUSINESS MODAL -->
 <div id="addModal" class="modal hidden" onclick="if(event.target===this) closeModal('addModal')">
   <div class="modal-box">
-    <div class="modal-head"><div><h2>Add Your Business to ProximateMap</h2><p>Free listing • Saved to Netlify DB • Takes 2 minutes</p></div><button class="close" onclick="closeModal('addModal')">✕</button></div>
+    <div class="modal-head"><div><h2>Add Your Business to ProximateMap</h2><p>Free listing • Saved to Netlify DB • Takes 2 minutes</p></div><button class="close" onclick="closeModal('addModal')"><svg class="icon icon-sm"><use href="#icon-close"></use></svg></button></div>
     <form onsubmit="submitBusiness(event)">
       <label>Business name *</label><input type="text" id="fName" required placeholder="e.g. Mama Naki Salon">
       <div class="form-row"><div><label>Category *</label><select id="fCat"><option>Salon</option><option>Restaurant</option><option>Boda / Taxi</option><option>Cobbler</option><option>Delivery</option><option>Mobile Money</option><option>Other</option></select></div><div><label>Area *</label><select id="fArea"><option>Ntinda</option><option>Kawempe</option><option>Rubaga</option><option>Owino</option><option>Wandegeya</option><option>Kamwokya</option><option>Najjera</option><option>Other Kampala</option></select></div></div>
       <div class="form-row"><div><label>WhatsApp / Phone *</label><input type="tel" id="fPhone" required placeholder="+256 700 000 000"></div><div><label>Starting price (UGX)</label><input type="number" id="fPrice" placeholder="25000"></div></div>
       <label>What do you offer?</label><textarea id="fDesc" placeholder="e.g. Braids, retouch, natural hair, open 8am-8pm"></textarea>
-      <button class="full-btn" id="addBtn">✅ Publish on ProximateMap — Saved to DB</button>
+      <button class="full-btn" id="addBtn">Publish on ProximateMap — Saved to DB</button>
       <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:10px">By submitting, you agree to be contacted on WhatsApp for verification.</p>
     </form>
   </div>
@@ -258,9 +305,18 @@ let currentFilter = { q:"", area:"", cat:"" };
 let currentId = null;
 const cats = ["All","Salon","Restaurant","Boda / Taxi","Cobbler","Delivery","Mobile Money","Other"];
 const money = n => Number(n||0).toLocaleString() + " UGX";
+const icon = (name, size="icon") => `<svg class="icon ${size}" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
+function categoryIcon(cat){
+  if(cat==="Salon") return "salon";
+  if(cat==="Cobbler") return "shoe";
+  if(cat==="Boda / Taxi") return "boda";
+  if(cat==="Restaurant") return "restaurant";
+  if(cat==="Delivery"||cat==="Mobile Money") return "store";
+  return "store";
+}
 
 function mapBusiness(b){
-  return { id:b.id, name:b.name, cat:b.category, area:b.area, phone:b.phone, price:Number(b.price||0), unit:b.unit||b.category, desc:b.description||"", rating:parseFloat(b.rating||5), reviews:Number(b.reviews||0), dist:parseFloat(b.distance||0.5), emoji:b.emoji||"🏪", open:true };
+  return { id:b.id, name:b.name, cat:b.category, area:b.area, phone:b.phone, price:Number(b.price||0), unit:b.unit||b.category, desc:b.description||"", rating:parseFloat(b.rating||5), reviews:Number(b.reviews||0), dist:parseFloat(b.distance||0.5), open:true };
 }
 function mapOrder(o){
   return { id:o.id, customer:o.customer, item:o.item, price:Number(o.price||0), status:o.status||"New", time:new Date(o.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) };
@@ -280,10 +336,10 @@ async function loadBusinesses(){
     document.getElementById('dbStatus').style.color = '#C2410C';
     if(businesses.length===0){
       businesses = [
-        {id:1,name:"Mama Naki Salon",cat:"Salon",area:"Ntinda",emoji:"💇",price:25000,unit:"Braids",rating:4.8,reviews:124,dist:0.4,phone:"256700000001",desc:"Braids, retouch & natural hair. Near Ntinda Complex.",open:true},
-        {id:2,name:"Owino Cobbler",cat:"Cobbler",area:"Owino",emoji:"👞",price:5000,unit:"Shoe repair",rating:4.6,reviews:58,dist:1.2,phone:"256700000002",desc:"Shoe repair, bags & belts. Inside Owino Market.",open:true},
-        {id:3,name:"Kawempe Boda Stage",cat:"Boda / Taxi",area:"Kawempe",emoji:"🏍️",price:3000,unit:"Ride",rating:4.7,reviews:89,dist:0.8,phone:"256700000003",desc:"Fast boda to town, Ntinda & Wandegeya.",open:true},
-        {id:4,name:"Rubaga Restaurant",cat:"Restaurant",area:"Rubaga",emoji:"🍽️",price:5000,unit:"Rolex",rating:4.9,reviews:210,dist:1.5,phone:"256700000004",desc:"Rolex, chips, pilau & local food.",open:true},
+        {id:1,name:"Mama Naki Salon",cat:"Salon",area:"Ntinda",price:25000,unit:"Braids",rating:4.8,reviews:124,dist:0.4,phone:"256700000001",desc:"Braids, retouch & natural hair. Near Ntinda Complex.",open:true},
+        {id:2,name:"Owino Cobbler",cat:"Cobbler",area:"Owino",price:5000,unit:"Shoe repair",rating:4.6,reviews:58,dist:1.2,phone:"256700000002",desc:"Shoe repair, bags & belts. Inside Owino Market.",open:true},
+        {id:3,name:"Kawempe Boda Stage",cat:"Boda / Taxi",area:"Kawempe",price:3000,unit:"Ride",rating:4.7,reviews:89,dist:0.8,phone:"256700000003",desc:"Fast boda to town, Ntinda & Wandegeya.",open:true},
+        {id:4,name:"Rubaga Restaurant",cat:"Restaurant",area:"Rubaga",price:5000,unit:"Rolex",rating:4.9,reviews:210,dist:1.5,phone:"256700000004",desc:"Rolex, chips, pilau & local food.",open:true},
       ];
     }
   }
@@ -329,7 +385,7 @@ async function markDone(id){
 /* ========== UI ========== */
 function cardHTML(b){
   const isSaved = saved.has(b.id);
-  return `<article class="card"><div class="card-img" onclick="openDetail(${b.id})">${b.emoji}<span class="open">● Open Now</span><button class="save ${isSaved?'saved':''}" onclick="event.stopPropagation();toggleSave(${b.id})">${isSaved?'❤️':'🤍'}</button></div><div class="card-body" onclick="openDetail(${b.id})"><h3>${b.name} <span>★ ${b.rating}</span></h3><small>📍 ${b.area} • ${b.dist} km • (${b.reviews})</small><div class="price">${b.unit} ${money(b.price)} <span>• from</span></div><div class="actions"><a class="call" href="tel:+${b.phone}" onclick="event.stopPropagation()">📞 Call</a><a class="wa" href="https://wa.me/${b.phone}?text=${encodeURIComponent('Hi '+b.name+'! I found you on ProximateMap. I need: '+b.unit)}" target="_blank" onclick="event.stopPropagation()">💬 WhatsApp Order</a></div></div></article>`;
+  return `<article class="card"><div class="card-img" onclick="openDetail(${b.id})">${icon(categoryIcon(b.cat),"icon-xl")}<span class="open">● Open Now</span><button class="save ${isSaved?'saved':''}" onclick="event.stopPropagation();toggleSave(${b.id})">${icon("heart","icon-sm")}</button></div><div class="card-body" onclick="openDetail(${b.id})"><h3>${b.name} <span>★ ${b.rating}</span></h3><small>${icon("pin","icon-sm")} ${b.area} • ${b.dist} km • (${b.reviews})</small><div class="price">${b.unit} ${money(b.price)} <span>• from</span></div><div class="actions"><a class="call" href="tel:+${b.phone}" onclick="event.stopPropagation()">${icon("phone","icon-sm")} Call</a><a class="wa" href="https://wa.me/${b.phone}?text=${encodeURIComponent('Hi '+b.name+'! I found you on ProximateMap. I need: '+b.unit)}" target="_blank" onclick="event.stopPropagation()">${icon("message","icon-sm")} WhatsApp Order</a></div></div></article>`;
 }
 function filtered(){
   return businesses.filter(b=>{
@@ -367,8 +423,8 @@ function render(){
   grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">No businesses found in DB. Try “braids”, “cobbler” or “rolex”.<br><button class="btn-green" style="margin-top:12px" onclick="resetSearch()">Show all</button></div>`;
   document.getElementById('catGrid').innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">No businesses in this category yet in DB.</div>`;
   const savedList = businesses.filter(b=>saved.has(b.id));
-  document.getElementById('savedGrid').innerHTML = savedList.length ? savedList.map(cardHTML).join("") : `<div class="empty">No saved yet. Tap 🤍 on any business to save it.</div>`;
-  document.getElementById('chips').innerHTML = cats.map(c=>`<span class="chip ${currentFilter.cat===c||(!currentFilter.cat&&c==='All')?'active':''}" onclick="setCat('${c}')">${c==='All'?'✨ All':c}</span>`).join("");
+  document.getElementById('savedGrid').innerHTML = savedList.length ? savedList.map(cardHTML).join("") : `<div class="empty">No saved yet. Tap ${icon("heart","icon-sm")} on any business to save it.</div>`;
+  document.getElementById('chips').innerHTML = cats.map(c=>`<span class="chip ${currentFilter.cat===c||(!currentFilter.cat&&c==='All')?'active':''}" onclick="setCat('${c}')">${c==='All'?icon("sparkles","icon-sm")+" All":c}</span>`).join("");
   document.getElementById('catChips').innerHTML = cats.map(c=>`<span class="chip ${currentFilter.cat===c?'active':''}" onclick="setCat('${c}');showView('categories')">${c}</span>`).join("");
   renderOrders();
 }
@@ -389,17 +445,17 @@ function goHome(){ resetSearch(); showView('home'); }
 function openDetail(id){
   const b = businesses.find(x=>x.id===id); if(!b) return; currentId=id;
   document.getElementById('dName').textContent=b.name;
-  document.getElementById('dMeta').textContent=`📍 ${b.area} • ${b.dist} km • ★ ${b.rating} (${b.reviews} reviews) • ● Open Now`;
-  document.getElementById('dEmoji').textContent=b.emoji;
+  document.getElementById('dMeta').innerHTML=`${icon("pin","icon-sm")} ${b.area} • ${b.dist} km • ★ ${b.rating} (${b.reviews} reviews) • ● Open Now`;
+  document.getElementById('dEmoji').innerHTML=icon(categoryIcon(b.cat),"icon-xl");
   document.getElementById('dPills').innerHTML=`<span class="pill">${b.cat}</span><span class="pill">${b.area}</span><span class="pill">Verified ✓</span><span class="pill">In Netlify DB</span>`;
   document.getElementById('dList').innerHTML=`<div><span>Service</span><b>${b.unit}</b></div><div><span>Starting price</span><b>${money(b.price)}</b></div><div><span>Distance</span><b>${b.dist} km</b></div><div><span>Hours</span><b>8am - 8pm daily</b></div>`;
   document.getElementById('dDesc').textContent=b.desc;
   document.getElementById('dCall').href=`tel:+${b.phone}`;
   document.getElementById('dWa').href=`https://wa.me/${b.phone}?text=${encodeURIComponent('Hi '+b.name+'! I found you on ProximateMap. I need: '+b.unit)}`;
-  document.getElementById('dSaveBtn').textContent=saved.has(id)?"❤️ Saved — Tap to remove":"🤍 Save this business";
+  document.getElementById('dSaveBtn').innerHTML=saved.has(id)?icon("heart","icon-sm")+" Saved — Tap to remove":icon("heart","icon-sm")+" Save this business";
   document.getElementById('detailModal').classList.remove('hidden');
 }
-function toggleSave(id){ if(saved.has(id)){saved.delete(id);showToast('Removed from saved');} else {saved.add(id);showToast('Saved ❤️');} render(); if(currentId===id) openDetail(id); }
+function toggleSave(id){ if(saved.has(id)){saved.delete(id);showToast('Removed from saved');} else {saved.add(id);showToast('Saved');} render(); if(currentId===id) openDetail(id); }
 function openAdd(){ document.getElementById('addModal').classList.remove('hidden'); }
 function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
 
@@ -422,13 +478,13 @@ async function submitBusiness(e){
     await loadBusinesses();
     currentFilter = {q:"",area:"",cat:""};
     render(); showView('home');
-    showToast(`🎉 ${savedBiz.name || payload.name} is live on ProximateMap — saved to DB!`);
+    showToast(`${savedBiz.name || payload.name} is live on ProximateMap — saved to DB!`);
   } catch(err){
-    businesses.unshift({ id:Date.now(), name:payload.name, cat:payload.category, area:payload.area, phone:payload.phone, price:payload.price, unit:payload.description.split(",")[0].slice(0,30)||payload.category, rating:5.0, reviews:0, dist:0.5, emoji:"🏪", desc:payload.description, open:true });
+    businesses.unshift({ id:Date.now(), name:payload.name, cat:payload.category, area:payload.area, phone:payload.phone, price:payload.price, unit:payload.description.split(",")[0].slice(0,30)||payload.category, rating:5.0, reviews:0, dist:0.5, desc:payload.description, open:true });
     closeModal('addModal'); e.target.reset(); render(); showView('home');
-    showToast(`🎉 ${payload.name} added (demo mode — connect DB to persist)`);
+    showToast(`${payload.name} added (demo mode — connect DB to persist)`);
   }
-  btn.textContent = '✅ Publish on ProximateMap — Saved to DB'; btn.disabled = false;
+  btn.textContent = 'Publish on ProximateMap — Saved to DB'; btn.disabled = false;
 }
 function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add('hidden'),2800); }
 
